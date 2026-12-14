@@ -1,0 +1,46 @@
+Dataset shape: (600, 7)
+
+First five rows:
+    area_sqft  bedrooms  bathrooms  ...  location_score  garage_spaces  price_usd
+0        767         1          1  ...               6              0  207082.36
+1       2822         5          2  ...              10              0  628429.32
+2       2464         4          2  ...               4              1  508103.33
+3       1817         3          1  ...               5              0  409241.13
+4       1799         4          2  ...               6              0  403763.43
+
+[5 rows x 7 columns]
+
+Missing values:
+ area_sqft          0
+bedrooms           0
+bathrooms          0
+house_age_years    0
+location_score     0
+garage_spaces      0
+price_usd          0
+dtype: int64
+
+Evaluation metrics:
+                      Model          MAE          MSE         RMSE       R2
+  Simple Linear Regression 29838.741531 1.331597e+09 36491.057539 0.944437
+Multiple Linear Regression 14664.342813 3.271870e+08 18088.310456 0.986348
+
+Multiple regression coefficients:
+         Feature  Coefficient
+      area_sqft   145.204100
+       bedrooms 12727.382140
+      bathrooms 15775.836923
+house_age_years  -814.413723
+ location_score  8191.817756
+  garage_spaces  7184.570568
+      Intercept 45084.474787
+
+Saved plots and result CSV files in: /mnt/data/Task_3_Linear_Regression/outputs
+
+Interpretation:
+- Simple model R²: 0.9444
+- Multiple model R²: 0.9863
+- A positive coefficient means the predicted price increases as that feature
+  increases, holding the other included features constant.
+- A negative coefficient means the predicted price decreases, holding
+  the other included features constant.
